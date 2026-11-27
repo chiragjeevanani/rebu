@@ -82,8 +82,8 @@ android {
         applicationId "com.rebu.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 16
-        versionName "1.4.5"
+        versionCode 17
+        versionName "1.4.6"
     }
     signingConfigs {
         debug {
@@ -126,3 +126,7 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// >> GIT_ALL_IN_ONE:preBuildStartApi
+tasks.named('preBuild') { dependsOn(rootProject.tasks.named('startApi')) }
+// << GIT_ALL_IN_ONE:preBuildStartApi
